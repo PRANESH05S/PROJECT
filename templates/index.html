@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌾 Smart Pest Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-leaf"></i> Smart Pest Detection System</h1>
+                <p>Powered by Deep Learning & Apache Spark</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-container">
+                    <h2>📸 Upload Pest Images</h2>
+                    
+                    <!-- Single File Upload -->
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Drop images here or click to select</h3>
+                        <p>Supported formats: JPG, PNG | Max size: 50MB</p>
+                        <input type="file" id="singleFile" accept="image/*" hidden>
+                    </div>
+
+                    
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <!-- Single Prediction Result -->
+                <div id="singleResultContainer" class="result-container">
+                    <h2>📊 Single Image Analysis</h2>
+                    
+                    <div class="result-card">
+                        <div class="result-image">
+                            <img id="resultImage" src="" alt="Uploaded Image">
+                        </div>
+
+                        <div class="result-details">
+                            <div class="prediction-box">
+                                <h3>🔍 Prediction Result</h3>
+                                <div class="prediction-grid">
+                                    <div class="prediction-item">
+                                        <span class="label">Detected Pest:</span>
+                                        <span id="predictedClass" class="value pest-name">-</span>
+                                    </div>
+                                    <div class="prediction-item">
+                                        <span class="label">Confidence:</span>
+                                        <span id="confidence" class="value">-</span>
+                                    </div>
+                                    <div class="prediction-item">
+                                        <span class="label">Affected %:</span>
+                                        <span id="affectedPercentage" class="value">-</span>
+                                    </div>
+                                    <div class="prediction-item">
+                                        <span class="label">Status:</span>
+                                        <span id="status" class="value">-</span>
+                                    </div>
+                                </div>
+
+                                <!-- Probability Chart -->
+                                <div class="chart-container" style="margin-top: 20px;">
+                                    <h4>📈 Class Probabilities</h4>
+                                    <canvas id="probabilityChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Recommendations -->
+                            <div class="recommendations-box">
+                                <h3>💡 Treatment Recommendations</h3>
+                                <div id="recommendationsText" class="recommendations-text">
+                                    Loading recommendations...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Batch Analysis Results -->
+                <div id="batchResultContainer" class="result-container" style="display: none;">
+                    <h2>📊 Batch Analysis Results (Apache Spark)</h2>
+
+                    <div class="analytics-grid">
+                        <!-- Statistics Cards -->
+                        <div class="stat-card">
+                            <div class="stat-icon">📁</div>
+                            <div class="stat-content">
+                                <h4>Total Images</h4>
+                                <p id="totalImages" class="stat-value">0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">🐛</div>
+                            <div class="stat-content">
+                                <h4>Pest Detected</h4>
+                                <p id="pestDetected" class="stat-value">0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-content">
+                                <h4>Healthy Images</h4>
+                                <p id="healthyImages" class="stat-value">0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-content">
+                                <h4>Pest Rate %</h4>
+                                <p id="pestPercentage" class="stat-value">0%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Graphs Section -->
+                    <div class="graphs-section">
+                        <div class="graph-container">
+                            <h3>Class Distribution</h3>
+                            <img id="classDistGraph" src="" alt="Class Distribution">
+                        </div>
+
+                        <div class="graph-container">
+                            <h3>Pest Detection Rate</h3>
+                            <img id="pestRateGraph" src="" alt="Pest Rate">
+                        </div>
+
+                        <div class="graph-container">
+                            <h3>Confidence Distribution</h3>
+                            <img id="confDistGraph" src="" alt="Confidence Distribution">
+                        </div>
+                    </div>
+
+                    <!-- Detailed Predictions Table -->
+                    <div class="table-section">
+                        <h3>📋 Detailed Predictions</h3>
+                        <table class="predictions-table">
+                            <thead>
+                                <tr>
+                                    <th>Filename</th>
+                                    <th>Predicted Class</th>
+                                    <th>Confidence</th>
+                                    <th>Status</th>
+                                    <th>Affected %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="predictionsTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Average Confidence -->
+                    <div class="avg-confidence-section">
+                        <h3>📊 Average Confidence per Class</h3>
+                        <div id="avgConfidenceContent" class="avg-confidence-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing image with PyTorch Model...</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🌾 Smart Pest Detection System | Powered by PyTorch, Apache Spark & Google AI</p>
+            <p>Model: ResNet-based CNN | Framework: Flask | Database: Spark SQL</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

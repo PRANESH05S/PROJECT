@@ -1,0 +1,24 @@
+# Core Deep Learning & Computer Vision
+torch>=2.0.0
+torchvision>=0.15.0
+numpy>=1.21.0
+Pillow>=9.0.0
+
+# Web Framework
+Flask>=2.3.0
+Werkzeug>=2.3.0
+
+# Big Data Processing
+pyspark>=3.3.0
+pandas>=1.5.0
+
+# Data Visualization
+matplotlib>=3.5.0
+seaborn>=0.12.0
+
+# Google AI Integration
+google-generativeai>=0.3.0
+
+# Utilities
+python-dotenv>=0.21.0
+requests>=2.28.0
